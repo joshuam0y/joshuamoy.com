@@ -1,0 +1,19 @@
+# Serves each project on joshuamoy.com while it stays hosted where it is (GitHub Pages or Vercel).
+# Deploy: npx wrangler@4 deploy
+name = "joshuamoy-projects"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "joshuamoy.com/pocketsports*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/mlb*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/nfl*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/lyfe*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/sustainability*", zone_name = "joshuamoy.com" },
+  { pattern = "mantle.joshuamoy.com", custom_domain = true },
+  { pattern = "lyricless.joshuamoy.com", custom_domain = true },
+  { pattern = "budgetball.joshuamoy.com", custom_domain = true },
+  { pattern = "clouttycoon.joshuamoy.com", custom_domain = true },
+]
