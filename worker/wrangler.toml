@@ -7,6 +7,12 @@ workers_dev = false
 preview_urls = false
 
 routes = [
+  { pattern = "joshuamoy.com/phonesports*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/nbamantle*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/mantle*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/lyricless*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/budgetball*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/clouttycoon*", zone_name = "joshuamoy.com" },
   { pattern = "joshuamoy.com/pocketsports*", zone_name = "joshuamoy.com" },
   { pattern = "joshuamoy.com/mlb*", zone_name = "joshuamoy.com" },
   { pattern = "joshuamoy.com/nfl*", zone_name = "joshuamoy.com" },
