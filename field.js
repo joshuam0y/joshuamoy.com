@@ -4,7 +4,7 @@
   const gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false })
   if (!gl) return
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const small = innerWidth < 821
+  const small = innerWidth < 821, stacked = matchMedia('(max-width:560px),(max-width:820px) and (min-height:501px)')
   const N = small ? 12000 : 26000
   let s = 7; const R = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
   const gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.28318 * R())
@@ -147,10 +147,10 @@
   put('e', Float32Array.from({ length: N }, R))
 
   // Resting tilt for each shape: [yaw, pitch, size, spin speed]
-  const pose = { phone: [-.25, .08, .78, 0], play: [-.3, .1, .74, 0], hurricane: [.2, .85, .7, .5], baseball: [.4, .25, .8, .22], round: [.55, .3, .8, .2], ball: [.5, .3, .8, .22], court: [.5, .5, .82, .06], search: [0, .75, .74, .16], games: [-.35, .12, .8, 0], football: [.5, .3, .74, .25], themes: [.2, .12, .8, .12], floor: [0, .1, 1, 0], portrait: [-.12, 0, .74, 0] }
+  const pose = { phone: [-.25, .08, .78, 0], play: [-.3, .1, .74, 0], hurricane: [.2, .85, .7, .5], baseball: [.4, .25, .8, .22], round: [.55, .3, .8, .2], ball: [.5, .3, .8, .22], court: [.5, .5, .72, .06], search: [0, .75, .74, .16], games: [-.35, .12, .8, 0], football: [.5, .3, .74, .25], themes: [.2, .12, .8, .12], floor: [0, .1, 1, 0], portrait: [-.12, 0, .74, 0] }
   const secs = [...document.querySelectorAll('[data-shape]')]
   let W, H, up = '', spin = 0, vel = 0, tilt = 0, last = 0, mx = 0, my = 0, req = 0, wide
-  const size = () => { W = innerWidth; H = cv.clientHeight; wide = W > 820; const d = Math.min(devicePixelRatio || 1, 2); cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height); ask() }
+  const size = () => { W = innerWidth; H = cv.clientHeight; wide = !stacked.matches; const d = Math.min(devicePixelRatio || 1, 2); cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height); ask() }
   const place = (el, as) => { const n = as || el.dataset.shape, q = pose[n.split(':')[0]], fl = n === 'floor'; return { n, q, x: fl || !wide ? 0 : el.dataset.side === 'left' ? -.48 : .48, y: fl || wide ? 0 : .42, z: q[2] * (wide || fl ? 1 : .5), dim: fl ? .5 : 1 } }
   const mix = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k)
 
@@ -170,7 +170,7 @@
     if (id !== up) { up = id; const a = shape(A.n), b = shape(B.n); put('a', a.p); put('ca', a.c); put('b', b.p); put('cb', b.c) }
     vel *= .95; spin += vel; if (!still) spin += dt * mix(A.q[3], B.q[3], e)
     const held = mix(+(A.q[3] > 0), +(B.q[3] > 0), e)
-    const w = wide ? Math.min(1, W / H / 1.75) : Math.min(1.1, W / H * 2.1), z = mix(A.z, B.z, e) * w
+    const w = wide ? Math.min(1, W / H / 1.75) : Math.min(1, W / H * 2.1), z = mix(A.z, B.z, e) * w
     gl.uniform1f(u.m, k); gl.uniform1f(u.t, still ? 0 : now / 1000); gl.uniform1f(u.z, z)
     gl.uniform1f(u.px, (wide ? 2.9 : 2.1) * cv.width / W); gl.uniform1f(u.sw, morph ? morph.swirl : .55); gl.uniform1f(u.dim, mix(A.dim, B.dim, e))
     // spin is wrapped so shapes that sit still always face forward

@@ -3,9 +3,11 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Name: letters near the cursor get wider, the rest get narrower, so the word keeps its length.
 const words = [...document.querySelectorAll('.stretch')].map(w => { w.innerHTML = [...w.textContent].map(c => `<i>${c}</i>`).join(''); return [...w.children] })
-const stretch = f => words.forEach(ls => { const g = ls.map((_, i) => f((i + .5) / ls.length)), avg = g.reduce((a, b) => a + b) / g.length; ls.forEach((l, i) => l.style.setProperty('--wd', Math.max(50, Math.min(150, 100 + (g[i] - avg) * 90)).toFixed(1))) })
+// Each word's background flips between two invisible values so the browser repaints its whole (tall) box each step. Without that, slivers of the old letters can stay behind.
+let flip = 0
+const stretch = f => { flip ^= 1; for (const w of document.querySelectorAll('.stretch')) w.style.backgroundColor = flip ? '#0a202701' : '#0a202702'; words.forEach(ls => { const g = ls.map((_, i) => f((i + .5) / ls.length)), avg = g.reduce((a, b) => a + b) / g.length; ls.forEach((l, i) => l.style.setProperty('--wd', Math.max(50, Math.min(150, 100 + (g[i] - avg) * 90)).toFixed(1))) }) }
 if (!calm) {
-  let t0 = 0; const intro = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1600), c = -.3 + 1.6 * k; stretch(x => Math.exp(-(((x - c) / .25) ** 2))); if (k < 1) requestAnimationFrame(intro); else stretch(() => 0) }
+  let t0 = 0; const intro = t => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1600), c = -.3 + 1.6 * k; stretch(x => Math.exp(-(((x - c) / .25) ** 2))); if (k < 1) requestAnimationFrame(intro); else { stretch(() => 0); setTimeout(() => stretch(() => 0), 60) } }
   requestAnimationFrame(intro)
   if (matchMedia('(hover:hover)').matches) $('#hero').addEventListener('pointermove', e => { const r = $('h1').getBoundingClientRect(), c = (e.clientX - r.left) / Math.min(r.width, innerWidth * .4); stretch(x => Math.exp(-(((x - c) / .3) ** 2))) })
 }
@@ -19,7 +21,7 @@ const pick = c => { const u = Math.random(); let k = 0; while (k < 39 && u > c[k
 let run = 0
 function draw(b, n) {
   const max = Math.max(...b, 1), w = 620 / 21
-  $('#hist').innerHTML = b.map((v, i) => { if (i === 10) return ''; const h = v / max * 145; return `<rect x="${i * w + 2}" y="${150 - h}" width="${w - 4}" height="${h}" rx="3" fill="${i > 10 ? '#ff7b39' : '#9fe3dc'}"/>` }).join('') +
+  $('#hist').innerHTML = b.map((v, i) => { if (i === 10) return ''; const h = Math.max(3, v / max * 145); return `<rect x="${i * w + 2}" y="${150 - h}" width="${w - 4}" height="${h}" rx="3" fill="${i > 10 ? '#ff7b39' : '#9fe3dc'}"/>` }).join('') +
     '<text x="0" y="178">Away wins by 10+</text><text x="310" y="178" text-anchor="middle">1-run games</text><text x="620" y="178" text-anchor="end">Home wins by 10+</text>'
 }
 function play() {
@@ -34,6 +36,7 @@ function play() {
   step()
   if (window.FIELD) FIELD.set($('#mlb'), 'games', .9)
 }
+draw(Array(21).fill(0), 0)
 $('#sim').addEventListener('submit', e => { e.preventDefault(); play() })
 for (const k of ['h', 'a']) $('#' + k).addEventListener('input', e => { $('#' + k + 'o').textContent = (+e.target.value).toFixed(1) })
 
@@ -61,7 +64,7 @@ $('#sides').addEventListener('click', e => {
 const Y0 = 2022, Y1 = 2027, m = (y, mo) => y + mo / 12
 const LANES = ['Data and AI', 'Sports', 'Business and media', 'Retail and food']
 const JOBS = [
-  [0, 'Research co-op', 'AI Research Assistant Co-op', 'Northeastern Sustainability Incubator', 'Jun to Dec 2026', m(2026, 5), m(2026, 12), 'Built data tools for the university\'s sustainability office: a public map of 506 faculty and staff, a map of 7,800+ courses, an hourly news tracker, and a model trained on about 5,000 courses that suggests sustainability labels for staff to check.'],
+  [0, 'Research co-op', 'AI Research Assistant Co-op', 'Northeastern Sustainability Incubator', 'Jun to Dec 2026', m(2026, 5), m(2026, 12), 'Built data tools for the university\'s sustainability office: a public map of 506 faculty and staff, a map of 7,800+ courses, an automatic news tracker, and a model trained on about 5,000 courses that suggests sustainability labels for staff to check.'],
   [0, 'Teaching assistant', 'Teaching Assistant, Foundations of Data Science', 'Khoury College, Northeastern', 'Jan to May 2026', m(2026, 0), m(2026, 5), 'Taught, graded and proctored for 240+ students across 3 sections, covering Python and linear algebra.'],
   [1, 'Referee', 'Intramural Sports Official', 'Northeastern', 'May 2025 to now', m(2025, 4), Y1, 'Referee basketball and flag football, make the calls in real time, and keep games running.'],
   [1, 'USC sports events', 'Recreational Sports Production Manager', 'Trojan Event Services, USC', 'Dec 2023 to May 2024', m(2023, 11), m(2024, 5), 'Scheduled 330+ events on USC\'s courts and fields for 800 clients, and helped run 5 special events.'],
@@ -77,7 +80,9 @@ const pc = y => (Math.max(Y0, y) - Y0) / (Y1 - Y0) * 100
 $('#chart').innerHTML = `<div class="yrs" aria-hidden="true">${[2022, 2023, 2024, 2025, 2026].map(y => `<span style="left:${pc(y)}%">${y}</span>`).join('')}</div>` +
   LANES.map((n, l) => `<div class="lane l${l}"><h3>${n}</h3>${JOBS.map((j, i) => j[0] !== l ? '' : `<button type="button" data-i="${i}" aria-label="${j[2]}, ${j[3]}, ${j[4]}"><i style="left:${pc(j[5])}%;width:${pc(j[6]) - pc(j[5])}%"${j[5] < Y0 ? ' class="early"' : ''}></i><span style="${j[5] < Y0 ? 'left:14px' : pc(j[5]) > 45 ? `right:${100 - pc(j[5])}%` : `left:${pc(j[6])}%`}"${j[5] < Y0 ? ' class="in"' : ''}>${j[1]}${j[5] < Y0 ? ', since 2019' : ''}</span></button>`).join('')}</div>`).join('')
 const show = i => { const [l, , t, p, d, , , x] = JOBS[i]; $('#job').className = 'job l' + l; $('#job').innerHTML = `<small>${LANES[l]}</small><h3>${t}</h3><p class="where">${p}<br>${d}</p><p>${x}</p>`; for (const b of document.querySelectorAll('#chart button')) b.setAttribute('aria-pressed', +b.dataset.i === i) }
-$('#chart').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i) })
+$('#chart').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show(+b.dataset.i)
+  // When the card sits under the chart, bring it on screen.
+  if (getComputedStyle($('#job')).position === 'static') $('#job').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' }) })
 show(0)
 
 // Photos
