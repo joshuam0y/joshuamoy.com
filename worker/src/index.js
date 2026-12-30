@@ -3,7 +3,7 @@ const PAGES = "https://joshuam0y.github.io";
 
 // GitHub Pages projects. They use relative links, so they work under any path as they are.
 const PAGES_SITES = {
-  pocketsports: "phone-sports",
+  pocketsports: "pocket-sports",
   mlb: "mlb-player-props",
   nfl: "joshua-moy-expert-nfl-picks",
   lyfe: "gameoflyfe",
@@ -84,7 +84,10 @@ export default {
     if (r.app) out.headers.delete("If-None-Match");
     // The apps should see a request from their own address
     if (out.headers.get("Origin") === url.origin) out.headers.set("Origin", new URL(target).origin);
-    const res = await fetch(out, { redirect: "manual" });
+    let res = await fetch(out, { redirect: "manual" });
+    // While the project moves to its new name, use the old one
+    if (res.status === 404 && r.at === "/pocketsports" && /^(GET|HEAD)$/.test(req.method))
+      res = await fetch(new Request(target.replace("/pocket-sports/", "/phone-sports/"), out), { redirect: "manual" });
 
     const headers = new Headers(res.headers);
     const loc = headers.get("Location");
