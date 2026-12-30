@@ -9,6 +9,9 @@ const PAGES_SITES = {
   lyfe: "gameoflyfe",
   sustainability: "sustainability-network",
   "sustainability-news": "sustainable-ai-weekly-monitor",
+  mbta: "MBTA-Line-Recovery",
+  climatejobs: "conservation-climate-jobs",
+  costcalculator: "lcca-calculator",
 };
 
 // Vercel apps. They expect to be at the top of a domain, so `roots` lists the
