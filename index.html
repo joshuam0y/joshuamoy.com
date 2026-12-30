@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -28,7 +28,7 @@
 
 <header class="top">
   <a class="mark" href="#hero">Joshua Moy</a>
-  <nav aria-label="Main"><a href="#work">Projects</a><a href="#jomo">Hoops</a><a href="#round" class="big">Me + AI</a><a href="#experience">Experience</a><a href="#about" class="big">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Projects</a><a href="#basketball">Basketball</a><a href="#experience">Experience</a><a href="#about" class="big">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
@@ -42,9 +42,14 @@
 </section>
 
 <div id="work"></div>
+<section class="part" id="games" data-shape="floor">
+  <h2>Games</h2>
+  <p class="lead">Pocket Sports, Starting Five and NBA Mantle. All free to play in your browser.</p>
+</section>
+
 <section class="scene" id="pocket" data-shape="phone" data-side="left">
   <div class="copy wide">
-    <h2>Pocket Sports</h2>
+    <h3 class="title">Pocket Sports</h3>
     <p class="lead">Your phone is the club, the racket, the bat and the ball. Your computer is the screen.</p>
     <video class="clip" src="shots/pocket.mp4?v=12" poster="shots/pocket.jpg?v=10" width="960" height="540" muted loop playsinline preload="none" aria-label="Pocket Sports gameplay: a golf shot onto the green, a sand volleyball spike, a kart race through a neon city, a bowling strike and a badminton jump smash"></video>
     <p>I love Wii Sports. It's a fun way to stay active and keep your brain and body going with your friends. Our phones can already do what the console did, so you just scan a code and swing. Seventeen sports so far, from golf and bowling to sand volleyball, swordplay and kart racing, for up to eight players.</p>
@@ -55,7 +60,7 @@
 
 <section class="scene" id="starting-five" data-shape="court" data-side="right">
   <div class="copy">
-    <h2>Starting Five</h2>
+    <h3 class="title">Starting Five</h3>
     <p class="lead">It started with me wanting to play NBA 2K13 on my computer or phone when I didn't have my PlayStation. Then it became much more.</p>
     <dl class="modes">
       <div><dt>Daily</dt><dd>The auction draft you see all over social media: $20, five players, and a rival bidding against you.</dd></div>
@@ -68,30 +73,9 @@
   </div>
 </section>
 
-<section class="scene" id="jomo" data-shape="play" data-side="left">
-  <div class="copy">
-    <h2>Jomo Hoops</h2>
-    <p class="lead">I started a basketball page in July 2024. It has passed 50 million views.</p>
-    <p>I've collaborated with huge creators like The Professor and Caleb Nash Feemster, and landed paid deals with Ballogy, HoopFuel and Taller.</p>
-    <p>I just bought Meta glasses, so I'm looking to get back into it.</p>
-    <dl class="facts"><div><dt>Views on my biggest reel</dt><dd>17.7M</dd></div><div><dt>Followers across platforms</dt><dd>~20,000</dd></div></dl>
-    <p class="links"><a class="btn" href="https://www.instagram.com/jomohoops/">Watch on Instagram</a><a href="https://www.tiktok.com/@jomohoops">TikTok</a><a href="https://www.youtube.com/@jomohoops">YouTube</a></p>
-  </div>
-</section>
-
-<section class="scene" id="hurricanes" data-shape="hurricane" data-side="right">
-  <div class="copy">
-    <h2>Boston Hurricanes</h2>
-    <p class="lead">I grew up playing in this Asian American youth basketball program. Now I coach in it.</p>
-    <p>When it came back in 2021, I went from player to coach and took on a group of 13- to <span class="nw">15-year-olds</span>. They learned to play as a team, became close friends, won more games and came back the next year.</p>
-    <p>Now I coach ages 10 to 18, work with players one-on-one, and help run tournaments and free clinics in Malden, Quincy and Chinatown. The friendships and confidence I got here are a big part of why I love the game, and I want these kids to have that too.</p>
-    <dl class="facts"><div><dt>Helping at clinics since</dt><dd>2019</dd></div><div><dt>Coaching since</dt><dd>2021</dd></div></dl>
-  </div>
-</section>
-
 <section class="scene" id="mantle" data-shape="search" data-side="left">
   <div class="copy">
-    <h2>NBA Mantle</h2>
+    <h3 class="title">NBA Mantle</h3>
     <p class="lead">Guess the mystery NBA player. Every guess gets a score for how similar he is.</p>
     <p>My friends and I came up with it in the car: think of a player, guess, and say how close it is. But we were judging by feel, so the scores were biased.</p>
     <p>So I built a model that scores every guess the same way, using shared teams, teammates, position, era and awards. Built with <a href="https://github.com/ddzhang04">ddzhang04</a>.</p>
@@ -100,9 +84,14 @@
   </div>
 </section>
 
+<section class="part" id="predictions" data-shape="floor">
+  <h2>Sports predictions</h2>
+  <p class="lead">Models for baseball and football, checked against what really happened.</p>
+</section>
+
 <section class="scene" id="mlb" data-shape="baseball" data-side="right">
   <div class="copy wide">
-    <h2>MLB Player Props</h2>
+    <h3 class="title">MLB Player Props</h3>
     <p class="lead">Every game gets played 100,000 times before the first pitch.</p>
     <p>I built this and my NFL site to win my fantasy leagues and make smarter bets. Its picks to win were right 55.7% of the time over 890 games. Here's a small version: set two teams and run it.</p>
     <form class="sim" id="sim">
@@ -119,7 +108,7 @@
 
 <section class="scene" id="nfl" data-shape="football" data-side="left">
   <div class="copy">
-    <h2>Expert NFL Picks</h2>
+    <h3 class="title">Expert NFL Picks</h3>
     <p class="lead">Sync your fantasy league and it finds your best lineup and fair trades.</p>
     <p>I've used it to help friends manage their teams and look for better trades. It adjusts projections for each matchup, compares them with DraftKings' lines, and grades every pick in public.</p>
     <dl class="facts"><div><dt>Props compared with DraftKings</dt><dd>8,800+</dd></div><div><dt>Picks graded in public</dt><dd>3,700+</dd></div></dl>
@@ -127,31 +116,8 @@
   </div>
 </section>
 
-<section class="scene" id="coop" data-shape="themes" data-side="right">
-  <div class="copy">
-    <h2>Mapping who works on sustainability</h2>
-    <p class="lead">For my co-op at Northeastern I put 506 faculty and staff on one map.</p>
-    <p>The cloud here is the real data: 20 themes, sized by how many people work on each. I also built an automatic news tracker with 4,500+ articles and a script that pulls hourly New England power data.</p>
-    <figure class="grid">
-      <div id="mix" role="img" aria-label="Of every 100 units of New England electricity, about 57 come from natural gas, 10 from wind, solar and hydro, and 33 from everything else"></div>
-      <figcaption><b>Where 100 units of New England power come from</b><span class="k gas">57 natural gas</span><span class="k ren">about 10 wind, solar and hydro</span><span class="k oth">33 everything else</span></figcaption>
-    </figure>
-    <p class="links"><a class="btn" href="https://joshuamoy.com/sustainability/">Explore the map</a><a href="https://joshuamoy.com/sustainability-news/">News tracker</a></p>
-  </div>
-</section>
-
-<section class="scene" id="round" data-shape="round:100000" data-side="left">
-  <div class="copy">
-    <h2>Getting <span class="nw">well-rounded</span></h2>
-    <p class="lead">AI keeps changing what someone in tech needs to be good at. Being good at one thing won't be enough.</p>
-    <p>I mostly use Claude Code, and I've tried Codex, Gemini and Grok. I come up with the idea, run AI agents like a team, and decide what's good enough. Tap each side to fill in the ball.</p>
-    <div class="sides" id="sides" role="group" aria-label="Sides of me"></div>
-    <p class="say" id="say" role="status"></p>
-  </div>
-</section>
-
 <section class="flat" id="more" data-shape="floor">
-  <h2>Smaller things I've made</h2>
+  <h2>Smaller projects</h2>
   <ul class="shots">
     <li><a href="https://joshuamoy.com/prodlink/"><img src="shots/prodlink.jpg" alt="prodLink" width="960" height="600" loading="lazy"><h3>prodLink</h3><p>Like a dating app for music. It matches producers with artists.</p></a></li>
     <li><a href="https://floshops.com/"><img src="shots/flo.jpg" alt="FLÒ clothing store" width="960" height="600" loading="lazy"><h3>FLÒ</h3><p>My little cousin's clothing brand. I set up the tech and logistics, so all he has to do is design.</p></a></li>
@@ -165,10 +131,49 @@
   </ul>
 </section>
 
+<section class="part" id="basketball" data-shape="floor">
+  <h2>Basketball</h2>
+  <p class="lead">The page I started and the kids I coach.</p>
+</section>
+
+<section class="scene" id="jomo" data-shape="play" data-side="right">
+  <div class="copy">
+    <h3 class="title">Jomo Hoops</h3>
+    <p class="lead">I started a basketball page in July 2024. It has passed 50 million views.</p>
+    <p>I've collaborated with huge creators like The Professor and Caleb Nash Feemster, and landed paid deals with Ballogy, HoopFuel and Taller.</p>
+    <p>I just bought Meta glasses, so I'm looking to get back into it.</p>
+    <dl class="facts"><div><dt>Views on my biggest reel</dt><dd>17.7M</dd></div><div><dt>Followers across platforms</dt><dd>~20,000</dd></div></dl>
+    <p class="links"><a class="btn" href="https://www.instagram.com/jomohoops/">Watch on Instagram</a><a href="https://www.tiktok.com/@jomohoops">TikTok</a><a href="https://www.youtube.com/@jomohoops">YouTube</a></p>
+  </div>
+</section>
+
+<section class="scene" id="hurricanes" data-shape="hurricane" data-side="left">
+  <div class="copy">
+    <h3 class="title">Boston Hurricanes</h3>
+    <p class="lead">I grew up playing in this Asian American youth basketball program. Now I coach in it.</p>
+    <p>When it came back in 2021, I went from player to coach and took on a group of 13- to <span class="nw">15-year-olds</span>. They learned to play as a team, became close friends, won more games and came back the next year.</p>
+    <p>Now I coach ages 10 to 18, work with players one-on-one, and help run tournaments and free clinics in Malden, Quincy and Chinatown. The friendships and confidence I got here are a big part of why I love the game, and I want these kids to have that too.</p>
+    <dl class="facts"><div><dt>Helping at clinics since</dt><dd>2019</dd></div><div><dt>Coaching since</dt><dd>2021</dd></div></dl>
+  </div>
+</section>
+
 <section class="flat" id="experience" data-shape="floor">
   <h2>Experience</h2>
   <p class="lead">Every job I've had, from research to stocking shelves. Tap a bar to see what I did.</p>
   <div class="exp"><div class="chart" id="chart"></div><div class="job" id="job" aria-live="polite"></div></div>
+</section>
+
+<section class="scene" id="coop" data-shape="themes" data-side="right">
+  <div class="copy">
+    <h3 class="title">Mapping who works on sustainability</h3>
+    <p class="lead">For my co-op at Northeastern I put 506 faculty and staff on one map.</p>
+    <p>The cloud here is the real data: 20 themes, sized by how many people work on each. I also built an automatic news tracker with 4,500+ articles and a script that pulls hourly New England power data.</p>
+    <figure class="grid">
+      <div id="mix" role="img" aria-label="Of every 100 units of New England electricity, about 57 come from natural gas, 10 from wind, solar and hydro, and 33 from everything else"></div>
+      <figcaption><b>Where 100 units of New England power come from</b><span class="k gas">57 natural gas</span><span class="k ren">about 10 wind, solar and hydro</span><span class="k oth">33 everything else</span></figcaption>
+    </figure>
+    <p class="links"><a class="btn" href="https://joshuamoy.com/sustainability/">Explore the map</a><a href="https://joshuamoy.com/sustainability-news/">News tracker</a></p>
+  </div>
 </section>
 
 <section class="flat" id="about" data-shape="floor">
@@ -191,6 +196,16 @@
   <div id="gallery" class="gallery" hidden></div>
 </section>
 
+<section class="scene" id="round" data-shape="round:100000" data-side="left">
+  <div class="copy">
+    <h3 class="title">Getting <span class="nw">well-rounded</span></h3>
+    <p class="lead">AI keeps changing what someone in tech needs to be good at. Being good at one thing won't be enough.</p>
+    <p>I mostly use Claude Code, and I've tried Codex, Gemini and Grok. I come up with the idea, run AI agents like a team, and decide what's good enough. Tap each side to fill in the ball.</p>
+    <div class="sides" id="sides" role="group" aria-label="Sides of me"></div>
+    <p class="say" id="say" role="status"></p>
+  </div>
+</section>
+
 <section class="scene end" id="contact" data-shape="portrait" data-side="right">
   <div class="copy">
     <h2>Let's connect</h2>
@@ -203,7 +218,7 @@
 </section>
 </main>
 <script src="config.js?v=10"></script>
-<script src="field.js?v=10"></script>
+<script src="field.js?v=11"></script>
 <script src="main.js?v=10"></script>
 </body>
 </html>

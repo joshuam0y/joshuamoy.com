@@ -183,7 +183,7 @@
   function ask() { if (!req) req = requestAnimationFrame(frame) }
   let drag = null
   addEventListener('pointermove', e => { if (still) return; if (e.pointerType === 'mouse') { mx = e.clientX / W * 2 - 1; my = e.clientY / H * 2 - 1 } if (drag) { vel = (e.clientX - drag.x) * .0016; tilt = Math.max(-.7, Math.min(.7, tilt + (e.clientY - drag.y) * .004)); drag = { x: e.clientX, y: e.clientY } } })
-  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('a,button,input,label,summary,p,h1,h2,dl,figure,form')) return; drag = { x: e.clientX, y: e.clientY }; e.preventDefault(); document.body.style.cursor = 'grabbing' })
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.target.closest('a,button,input,label,summary,p,h1,h2,h3,dl,figure,form')) return; drag = { x: e.clientX, y: e.clientY }; e.preventDefault(); document.body.style.cursor = 'grabbing' })
   addEventListener('pointerup', () => { drag = null; document.body.style.cursor = '' })
   addEventListener('resize', size); addEventListener('scroll', ask, { passive: true }); document.addEventListener('visibilitychange', ask)
   size()
