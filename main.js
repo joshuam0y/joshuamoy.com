@@ -45,7 +45,7 @@ const SIDES = [
   ['Code', 'The games and models on this page are live, from an NBA auction game to a baseball simulator.'],
   ['AI', 'I put Gemini to work sorting 4,500+ news stories at my co-op and answering questions on my NFL site. My master\'s will be in AI.'],
   ['Basketball', 'I play it, coach it, referee it and build games about it.'],
-  ['Baseball', 'I tested whether hot hitters stay hot. They didn\'t: .232 the next game, against .241 for hitters on a normal stretch. So I took hot streaks out of my model.'],
+  ['Baseball', 'I tested whether hot hitters stay hot. They didn\'t: .240 the next game, against .248 for hitters on a normal stretch. So I took hot streaks out of my model.'],
   ['Teaching', 'I helped teach intro data science to 240+ students.'],
   ['Business', 'I grew a basketball page to 50 million+ views and got paid brand deals from it. Before that I led a team of 4 interns at a startup.'],
 ]
