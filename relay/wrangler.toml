@@ -1,0 +1,17 @@
+# Backup route for Pocket Sports: when a phone can't reach the big screen directly, their messages pass through here.
+# Nothing is stored. Runs on the free plan. Deploy: npx wrangler@4 deploy
+name = "pocketsports-relay"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+
+routes = [{ pattern = "joshuamoy.com/relay/pocket/*", zone_name = "joshuamoy.com" }]
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]
