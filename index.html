@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -37,6 +37,7 @@
     <h1 aria-label="Joshua Moy"><span aria-hidden="true" class="stretch">Joshua</span><span aria-hidden="true" class="stretch">Moy</span></h1>
     <p class="lead">I turn data into games and models people can use.</p>
     <p>I study Data Science at Northeastern, and I'm looking for a Summer or Fall 2027 internship or <span class="nw">co-op</span>.</p>
+    <p class="links"><a class="btn" href="Joshua_Moy_Resume.pdf?v=2026-12-31d">Resume</a><a href="https://github.com/joshuam0y">GitHub</a><a href="https://www.linkedin.com/in/joshuam0y">LinkedIn</a></p>
   </div>
 </section>
 
@@ -51,13 +52,8 @@
     <h3 class="title">Pocket Sports</h3>
     <p class="lead">I love Wii Sports, so I made a sports game where you swing your phone.</p>
     <video class="clip" src="shots/pocket.mp4?v=14" poster="shots/pocket.jpg?v=12" width="960" height="540" muted loop playsinline preload="none" aria-label="Pocket Sports gameplay with the phone screen in the corner: a winning sand volleyball spike, a perfect golf shot onto the green, a snowboard jump at night, breaking boards in a dojo, a kart race through a neon city, bowling, an obstacle race, two people running a team level, a party game on falling tiles and a board game"></video>
-    <p>Open it on a computer or a TV, then scan the code on the screen with your phone. There's no app to download. Up to eight people can play, each with their own phone.</p>
-    <p>If your friends are in another city, send them the link. They put the game on their own screen, use their own phones, and you all play in the same game. If nobody is around, you can find an open room or play against the computer.</p>
-    <p>You can play one sport at a time, or put three to five of them together as a tournament and let the game keep the standings.</p>
-    <h4>25+ games so far</h4>
-    <p class="sports">Golf, tennis, pickleball, badminton, table tennis, sand volleyball, baseball, bowling, basketball, darts, boxing, martial arts, swordplay, archery, karts, snowboarding and wakeboarding, air hockey, frisbee, fishing, hunting, and track and field.</p>
-    <p>The newest ones use a joystick and a jump button instead of a swing: an obstacle race, a tower to climb, levels you run through as a team, a set of short party games, and a board game with party games in between.</p>
-    <p>This is the project I'm most proud of, and I'm still working on it. Right now I'm improving how it reads the phone's motion sensors, so that a real swing feels right in every sport.</p>
+    <p>Open it on a computer or TV and scan the code with your phone. No app, no console. Up to eight people can play, in the same room or in different cities.</p>
+    <p>It has 25+ sports and party games, from golf to kart racing. It's the project I'm most proud of.</p>
     <p class="links"><a class="btn" href="https://joshuamoy.com/pocketsports/">Play Pocket Sports</a><a href="https://github.com/joshuam0y/pocket-sports">Code</a></p>
   </div>
 </section>
@@ -67,16 +63,8 @@
     <h3 class="title">Starting Five</h3>
     <p class="lead">It started with me wanting to play NBA 2K13 on my computer or phone when I didn't have my PlayStation. Then it became much more.</p>
     <video class="clip" src="shots/startingfive.mp4?v=2" poster="shots/startingfive.jpg?v=2" width="960" height="540" muted loop playsinline preload="none" aria-label="Starting Five gameplay: bidding against the house for players in the Auction Daily"></video>
-    <dl class="modes">
-      <div><dt>Auction Daily</dt><dd>The auction draft you see all over social media: $20, five players, and a rival bidding against you.</dd></div>
-      <div><dt>Mantle</dt><dd>One hidden NBA player a day. Guess, and see how close you are.</dd></div>
-      <div><dt>Budget Ball</dt><dd>$140 for five players, then play a season to see if you spent it well.</dd></div>
-      <div><dt>Ranked and Head to Head</dt><dd>Draft against a friend or a stranger, then play out the series.</dd></div>
-      <div><dt>The Association</dt><dd>Run a franchise from any season since <span class="nw">1946-47</span>: trades, free agents and the draft.</dd></div>
-      <div><dt>Party games</dt><dd>Tournaments, Hot Shot and Court Builder for a group.</dd></div>
-    </dl>
-    <p>Mantle and Budget Ball started as their own websites. I rebuilt them to fit Starting Five, so now it's one place to play everything.</p>
-    <p>Simulated games land within 3% of real NBA averages. This is the other project I'm promoting right now.</p>
+    <p>You get a budget, bid on NBA players and build a starting five. Then the game plays it out, and the results land within 3% of real NBA averages.</p>
+    <p>There's a new draft every day, and you can play your friends. Mantle and Budget Ball are in there too.</p>
     <p class="links"><a class="btn" href="https://playstartingfive.com">Play Starting Five</a><a href="https://github.com/joshuam0y/starting-five">Code</a></p>
   </div>
 </section>
@@ -88,9 +76,23 @@
     <video class="clip" src="shots/mantle.mp4?v=1" poster="shots/mantle.jpg?v=1" width="960" height="540" muted loop playsinline preload="none" aria-label="Mantle gameplay: each guess gets a closeness score until the hidden player, Dirk Nowitzki, is found"></video>
     <p>My friends and I came up with it in the car: think of a player, guess, and say how close it is. But we were judging by feel, so the scores were biased.</p>
     <p>So I built a model that scores every guess the same way, using shared teams, teammates, position, era and awards. Built with <a href="https://github.com/ddzhang04">ddzhang04</a>.</p>
-    <p>It's now a daily game inside Starting Five. I moved the scoring over and checked it against the original on 40,000 pairs of players, and every score matched.</p>
+    <p>It's now a daily game inside Starting Five.</p>
     <dl class="facts"><div><dt>Players you can guess</dt><dd>5,400+</dd></div><div><dt>Seasons of NBA history</dt><dd>80</dd></div></dl>
     <p class="links"><a class="btn" href="https://playstartingfive.com/#/mantle">Play today's Mantle</a><a href="https://github.com/joshuam0y/NBA-Mantle">Code</a></p>
+  </div>
+</section>
+
+<section class="scene" id="coop" data-shape="themes" data-side="right">
+  <div class="copy">
+    <h3 class="title">Mapping who works on sustainability</h3>
+    <p class="lead">For my co-op at Northeastern I put 506 faculty and staff on one map.</p>
+    <a class="snap" href="https://joshuamoy.com/sustainability/"><img src="shots/sustainability.jpg?v=1" alt="The sustainability map: 20 themes as circles, bigger when more people work on them" width="1200" height="750" loading="lazy"></a>
+    <p>The cloud here is the real data: 20 themes, sized by how many people work on each. I also built an automatic news tracker with 4,500+ articles and a script that pulls hourly New England power data.</p>
+    <figure class="grid">
+      <div id="mix" role="img" aria-label="Of every 100 units of New England electricity, about 57 come from natural gas, 10 from wind, solar and hydro, and 33 from everything else"></div>
+      <figcaption><b>Where 100 units of New England power come from</b><span class="k gas">57 natural gas</span><span class="k ren">about 10 wind, solar and hydro</span><span class="k oth">33 everything else</span></figcaption>
+    </figure>
+    <p class="links"><a class="btn" href="https://joshuamoy.com/sustainability/">Explore the map</a><a href="https://joshuamoy.com/sustainability-news/">News tracker</a></p>
   </div>
 </section>
 
@@ -103,7 +105,7 @@
   <div class="copy wide">
     <h3 class="title">MLB Player Props</h3>
     <p class="lead">Every game gets played 100,000 times before the first pitch.</p>
-    <p>I built this and my NFL site to win my fantasy leagues and make smarter bets. Its picks to win were right 55.7% of the time over 890 games. Here's a small version: set two teams and run it.</p>
+    <p>I built this and my NFL site to win my fantasy leagues and make smarter bets. Here's a small version: set two teams and run it.</p>
     <form class="sim" id="sim">
       <label for="h"><span>Home team, runs per game</span><output id="ho">4.8</output><input id="h" type="range" min="2.5" max="7" step="0.1" value="4.8"></label>
       <label for="a"><span>Away team, runs per game</span><output id="ao">4.2</output><input id="a" type="range" min="2.5" max="7" step="0.1" value="4.2"></label>
@@ -112,6 +114,9 @@
       <svg id="hist" viewBox="0 0 620 190" role="img" aria-label="How many runs each team won by"></svg>
       <p class="fine">Simplified: it only knows the two averages. The real one also looks at pitchers, lineups and matchups.</p>
     </form>
+    <h4>How I built it</h4>
+    <p>It starts with the runs each team scores and allows, then adjusts for the starting pitcher, a tired bullpen and the last 20 games. Then it plays the game 100,000 times and counts who wins.</p>
+    <p>Its picks were right 55.7% of the time over 890 games. Always picking the home team would have been right 53.8% of the time, so the edge is small and could still be luck. I also tested a bonus for hot hitters, found it didn't help, and took it out.</p>
     <p class="links"><a class="btn quiet" href="https://joshuamoy.com/mlb/">Open the dashboard</a><a href="https://github.com/joshuam0y/mlb-player-props">Code</a></p>
   </div>
 </section>
@@ -153,7 +158,6 @@
     <p class="lead">I started a basketball page in July 2024. It has passed 50 million views.</p>
     <a class="tall" data-yt="8qYn_ZJFjwY" href="https://www.youtube.com/shorts/8qYn_ZJFjwY"><img src="shots/jomo.jpg?v=1" alt="Day 1 of my training to dunk series, in a school gym" width="540" height="960" loading="lazy"><span>Play Day 1 of training to dunk</span></a>
     <p>I've collaborated with huge creators like The Professor and Caleb Nash Feemster, and landed paid deals with Ballogy, HoopFuel and Taller.</p>
-    <p>I just bought Meta glasses, so I'm looking to get back into it.</p>
     <dl class="facts"><div><dt>Views on my biggest reel</dt><dd>17.7M</dd></div><div><dt>Followers across platforms</dt><dd>~20,000</dd></div></dl>
     <p class="links"><a class="btn" href="https://www.instagram.com/jomohoops/">Watch on Instagram</a><a href="https://www.tiktok.com/@jomohoops">TikTok</a><a href="https://www.youtube.com/@jomohoops">YouTube</a></p>
   </div>
@@ -165,7 +169,7 @@
     <p class="lead">I grew up playing in this Asian American youth basketball program. Now I coach in it.</p>
     <img class="team" src="shots/hurricanes.jpg?v=1" alt="Players and coaches at a Boston Hurricanes clinic, in matching gray shirts" width="1200" height="652" loading="lazy">
     <p>When it came back in 2021, I went from player to coach and took on a group of 13- to <span class="nw">15-year-olds</span>. They learned to play as a team, became close friends, won more games and came back the next year.</p>
-    <p>Now I coach ages 10 to 18, work with players one-on-one, and help run tournaments and free clinics in Malden, Quincy and Chinatown. The friendships and confidence I got here are a big part of why I love the game, and I want these kids to have that too.</p>
+    <p>I coach ages 10 to 18 and help run tournaments and free clinics in Malden, Quincy and Chinatown.</p>
     <dl class="facts"><div><dt>Helping at clinics since</dt><dd>2019</dd></div><div><dt>Coaching since</dt><dd>2021</dd></div></dl>
   </div>
 </section>
@@ -174,20 +178,6 @@
   <h2>Experience</h2>
   <p class="lead">Every job I've had, from research to stocking shelves. Tap a bar to see what I did.</p>
   <div class="exp"><div class="chart" id="chart"></div><div class="job" id="job" aria-live="polite"></div></div>
-</section>
-
-<section class="scene" id="coop" data-shape="themes" data-side="right">
-  <div class="copy">
-    <h3 class="title">Mapping who works on sustainability</h3>
-    <p class="lead">For my co-op at Northeastern I put 506 faculty and staff on one map.</p>
-    <a class="snap" href="https://joshuamoy.com/sustainability/"><img src="shots/sustainability.jpg?v=1" alt="The sustainability map: 20 themes as circles, bigger when more people work on them" width="1200" height="750" loading="lazy"></a>
-    <p>The cloud here is the real data: 20 themes, sized by how many people work on each. I also built an automatic news tracker with 4,500+ articles and a script that pulls hourly New England power data.</p>
-    <figure class="grid">
-      <div id="mix" role="img" aria-label="Of every 100 units of New England electricity, about 57 come from natural gas, 10 from wind, solar and hydro, and 33 from everything else"></div>
-      <figcaption><b>Where 100 units of New England power come from</b><span class="k gas">57 natural gas</span><span class="k ren">about 10 wind, solar and hydro</span><span class="k oth">33 everything else</span></figcaption>
-    </figure>
-    <p class="links"><a class="btn" href="https://joshuamoy.com/sustainability/">Explore the map</a><a href="https://joshuamoy.com/sustainability-news/">News tracker</a></p>
-  </div>
 </section>
 
 <section class="flat" id="about" data-shape="floor">
@@ -226,7 +216,7 @@
     <p class="lead">I'm open to Summer and Fall 2027 internships and <span class="nw">co-ops</span> in Data Science, software and sports analytics, anywhere in the U.S.</p>
     <!--email_off-->
     <p class="reach"><a href="mailto:moy.jos@northeastern.edu">moy.jos@northeastern.edu</a><a href="tel:+17812233544">781-223-3544</a></p>
-    <p class="links"><a class="btn" href="mailto:moy.jos@northeastern.edu">Email me</a><a href="Joshua_Moy_Resume.pdf?v=2026-12-31c">Resume</a><a href="https://www.linkedin.com/in/joshuam0y">LinkedIn</a><a href="https://github.com/joshuam0y">GitHub</a></p>
+    <p class="links"><a class="btn" href="mailto:moy.jos@northeastern.edu">Email me</a><a href="Joshua_Moy_Resume.pdf?v=2026-12-31d">Resume</a><a href="https://www.linkedin.com/in/joshuam0y">LinkedIn</a><a href="https://github.com/joshuam0y">GitHub</a></p>
     <!--/email_off-->
   </div>
 </section>
