@@ -61,6 +61,7 @@ figure{margin:1.8em 0 0}
 .k{padding-left:21px;text-indent:-21px}.k::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:9px;background:var(--mute)}.k.gas::before{background:var(--ball)}.k.ren::before{background:var(--ice)}
 .flat{padding:110px var(--pad);max-width:1920px;margin:auto}
 .tall{display:block;position:relative;width:min(270px,100%);aspect-ratio:9/16;margin:0 0 1.4em;border-radius:18px;overflow:hidden;background:var(--raise);text-decoration:none}.tall img,.tall iframe{display:block;width:100%;height:100%;object-fit:cover;border:0}.tall span{position:absolute;left:12px;right:12px;bottom:12px;padding:12px 10px;border-radius:999px;background:var(--ball);color:#1c0d03;font:700 .95rem/1.2 Figtree,sans-serif;text-align:center}
+.team{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 1.4em}
 .snap{display:block;margin:0 0 1.4em}.snap img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:18px}
 .shots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:34px 22px}
 .shots a{display:block;text-decoration:none}
