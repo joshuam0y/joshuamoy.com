@@ -88,6 +88,14 @@ figure{margin:1.8em 0 0}
 .end{min-height:100vh}
 .me{width:100%;height:auto;border-radius:18px;display:block}
 .about .edu{grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:28px;max-width:760px}
+/* Pocket Sports: the game's own plum, turquoise and peach. One flat plum side that runs to the edge of the screen. */
+#pocket{--plum:#2b1b4d;--turq:#6fd6cf;--peach:#ffb08f;--soft:#d5cbe6;--ball:var(--peach);padding-block:0;align-items:stretch}
+#pocket .copy{width:54%;margin-right:calc(var(--pad)*-1);padding:110px var(--pad) 110px clamp(28px,4vw,72px);background:var(--plum);display:flex;flex-direction:column;justify-content:center}
+#pocket .copy>*{width:100%;max-width:720px}#pocket .copy>p:not(.links){max-width:58ch}
+#pocket .clip{border-radius:6px;margin:.6em 0 1.8em}
+#pocket h4{margin:.8em 0 .3em;font:700 1.0625rem/1.4 Figtree,sans-serif;color:var(--turq)}
+#pocket .copy .sports{color:var(--text)}
+#pocket .btn:hover{background:#ffc7ae}
 /* Narrow screens: smaller grids */
 @media(max-width:820px){
   .top{padding-right:14px}.top nav{gap:14px;font-size:.95rem}
@@ -103,6 +111,7 @@ figure{margin:1.8em 0 0}
   .hero{min-height:0;padding-top:42svh}
   .copy,.scene[data-side=left] .copy{width:auto;margin:0;padding:26px var(--pad);background:linear-gradient(transparent,var(--ground) 40px)}
   .part{background:linear-gradient(transparent,var(--ground) 50px calc(100% - 50px),transparent)}
+  #pocket{padding:58svh 0 12svh}#pocket .copy{width:auto;margin:0;padding:44px var(--pad) 52px;background:var(--plum)}
 }
 @media(min-width:561px) and (max-width:820px) and (min-height:501px){.hero{padding-top:46svh}}
 @media(max-width:820px),(max-height:500px){.exp{grid-template-columns:1fr}.job{position:static;min-height:15em;scroll-margin:76px 0 16px}}
