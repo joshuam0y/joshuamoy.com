@@ -89,6 +89,19 @@ show(0)
 if (SITE.PHOTOS.length) { const g = $('#gallery'); g.hidden = false; for (const { src, text } of SITE.PHOTOS) { const f = document.createElement('figure'), im = new Image(), c = document.createElement('figcaption'); im.src = src; im.alt = text; im.loading = 'lazy'; c.textContent = text; f.append(im, c); g.append(f) } }
 
 
+// A YouTube video loads only when it is tapped, then plays in place.
+for (const a of document.querySelectorAll('[data-yt]')) a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return
+  e.preventDefault()
+  const box = document.createElement('div'), f = document.createElement('iframe')
+  box.className = 'tall'
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&playsinline=1&rel=0`
+  f.title = 'Day 1 of Training to Dunk, by Jomo Hoops'
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+  f.referrerPolicy = 'strict-origin-when-cross-origin'
+  box.append(f); a.replaceWith(box); f.focus()
+})
+
 // Each gameplay clip loads and plays only while it is on screen.
 for (const clip of document.querySelectorAll('.clip')) {
   if (calm) clip.controls = true
