@@ -89,9 +89,8 @@ show(0)
 if (SITE.PHOTOS.length) { const g = $('#gallery'); g.hidden = false; for (const { src, text } of SITE.PHOTOS) { const f = document.createElement('figure'), im = new Image(), c = document.createElement('figcaption'); im.src = src; im.alt = text; im.loading = 'lazy'; c.textContent = text; f.append(im, c); g.append(f) } }
 
 
-// The gameplay clip loads and plays only while it is on screen.
-const clip = $('.clip')
-if (clip) {
+// Each gameplay clip loads and plays only while it is on screen.
+for (const clip of document.querySelectorAll('.clip')) {
   if (calm) clip.controls = true
   else new IntersectionObserver(([e]) => { if (e.isIntersecting) clip.play().catch(() => { clip.controls = true }); else clip.pause() }, { threshold: .3 }).observe(clip)
 }
