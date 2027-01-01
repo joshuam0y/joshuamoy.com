@@ -120,10 +120,10 @@ function render(){
  for(const i in draft){const e=$(i);if(e)e.value=draft[i]}
  for(const e of document.querySelectorAll('[id^=md-]'))if(!draft[e.id])e.value=T;
  if(ready)$('note').hidden=goals.length>0;if(ready&&!goals.length)$('note').textContent='No goals yet. Add your first one below.'}
-const G=e=>goals.find(g=>g.id===e.dataset.g),mark=(g,v)=>{const d=day,was=marks(g)[d]??0;save(()=>put(g,{marks:{[d]:v}}),v>0?'Saved.':v<0?'Logged. Tomorrow is a new day.':'Cleared.',()=>put(g,{marks:{[d]:was}}))};
+const G=e=>goals.find(g=>g.id===e.dataset.g),mark=(g,v)=>{const d=day,was=marks(g)[d]??0;save(()=>put(g,{marks:{[d]:v}}),v>0?(g.kind==='clean'?'Saved. Tap again if you slipped.':'Saved.'):v<0?'Logged. Tomorrow is a new day.':'Cleared.',()=>put(g,{marks:{[d]:was}}))};
 const acts={
  more1:b=>{const g=G(b),d=day,was=marks(g)[d]??0,v=Math.max(0,was+ +b.dataset.v);save(()=>put(g,{marks:{[d]:v}}),`${v} ${d===today()?'today':'on '+nice(d)}.`,()=>put(g,{marks:{[d]:was}}))},
- mark:b=>{const g=G(b);mark(g,(marks(g)[day]??0)>0?0:1)},set:b=>{const g=G(b),v=+b.dataset.v;mark(g,marks(g)[day]===v?0:v)},
+ mark:b=>{const g=G(b),v=marks(g)[day]??0;mark(g,g.kind==='clean'?(v>0?-1:v<0?0:1):v>0?0:1)},set:b=>{const g=G(b),v=+b.dataset.v;mark(g,marks(g)[day]===v?0:v)},
  ok:b=>save(()=>db.doc('entries/'+b.dataset.e).update({pending:false}),'Counted.',()=>db.doc('entries/'+b.dataset.e).update({pending:true})),
  del:b=>{const{id,...e}=entries.find(x=>x.id===b.dataset.e);save(()=>db.doc('entries/'+id).delete(),'Removed.',()=>db.doc('entries/'+id).set(e))},
  more:b=>{opened.add(b.dataset.g+'+');render()},toggle:b=>{const i=b.dataset.g;opened.has(i)?opened.delete(i):opened.add(i);render();const c=$('g-'+i),y=c.getBoundingClientRect().top;c.querySelector('[data-do=toggle]').focus({preventScroll:true});if(y<0||y>innerHeight-200)c.scrollIntoView({block:'start'})},
