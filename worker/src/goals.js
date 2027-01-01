@@ -26,6 +26,18 @@ async function docs(db) {
   return Object.fromEntries(results.map((r) => [r.path, JSON.parse(r.body)]));
 }
 
+const dayOf = (ms) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(ms);
+/** Time in social apps, from the phone saying "opened" and "closed". Going straight from one app to another can send
+ * the new app's "opened" before the old one's "closed", so a close right after an open only counts if nothing else follows it. */
+export function timed(goal, event, now) {
+  const g = { ...goal, minutes: { ...goal.minutes } }, { from = 0, maybe = 0 } = goal.timer || {};
+  const add = (to) => { const d = dayOf(from); g.minutes[d] = Math.round(((g.minutes[d] || 0) + Math.min(60, Math.max(0, to - from) / 6e4)) * 100) / 100; };
+  if (event === "opened") { if (from) add(maybe || now); g.timer = { from: now, maybe: 0 }; }
+  else if (from && !maybe && now - from < 4000) g.timer = { from, maybe: now };
+  else { if (from) add(now); g.timer = { from: 0, maybe: 0 }; }
+  return g;
+}
+
 export async function goals(req, env, name) {
   const db = env.GOALS, now = Date.now();
   if (!db || !env.GOALS_KEY || !env.GOALS_CODE) return reply({ error: "Not set up." }, 503);
@@ -49,6 +61,17 @@ export async function goals(req, env, name) {
     const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
     const done = await db.prepare("UPDATE docs SET body = json_patch(body, ?) WHERE path = 'goals/g7'").bind(JSON.stringify({ readings: { [day]: miles } })).run();
     return done.meta.changes ? reply({ ok: true, miles }) : reply({ error: "There is no goal for miles." }, 404);
+  }
+  if (name === "opened" || name === "closed") { // from the phone, when a social app opens or closes
+    const no = await wrongCode(req, env, body.code); if (no) return no;
+    for (let i = 0; i < 6; i++) { // two can arrive together, so only save over what was read
+      const row = await db.prepare("SELECT body FROM docs WHERE path = 'goals/g13'").first();
+      if (!row) return reply({ error: "There is no goal for social media." }, 404);
+      const next = timed(JSON.parse(row.body), name, now);
+      const done = await db.prepare("UPDATE docs SET body = ? WHERE path = 'goals/g13' AND body = ?").bind(JSON.stringify(next), row.body).run();
+      if (done.meta.changes) return reply({ ok: true, message: `${Math.round(next.minutes[dayOf(now)] || 0)} of ${next.target} minutes today` });
+    }
+    return reply({ error: "Busy. Try again." }, 503);
   }
   if (name === "person") { // from a button on the phone: one more new person today
     const no = await wrongCode(req, env, body.code); if (no) return no;
