@@ -1,3 +1,5 @@
+import { goals } from "./goals.js";
+
 // Serves each project at joshuamoy.com/<name>/ while it stays hosted where it is.
 const PAGES = "https://joshuam0y.github.io";
 
@@ -72,8 +74,10 @@ export function rewrite(text, app, at) {
 }
 
 export default {
-  async fetch(req) {
+  async fetch(req, env) {
     const url = new URL(req.url);
+    const g = url.pathname.match(/^\/goaltracker\/api\/([a-z]+)$/);
+    if (g) return goals(req, env, g[1]);
     const r = route(url);
     if (!r) return fetch(req); // everything else is the normal site
     if (r.redirect) return new Response(null, { status: 302, headers: { Location: r.redirect } });

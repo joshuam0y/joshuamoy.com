@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Goal tracker 2027</title>
-<link rel="canonical" href="https://joshuamoy.com/goaltracker/"><meta name="description" content="A free goal tracker for 2027. Check in with a tap and see your whole year. Your goals stay on your own device."><link rel="icon" href="/favicon.svg">
+<title>Goal tracker</title>
+<meta name="robots" content="noindex"><meta name="description" content="Joshua Moy's goal tracker. It opens with a code."><meta name="theme-color" content="#ff9a80" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#47203f" media="(prefers-color-scheme: dark)"><link rel="icon" href="/favicon.svg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
 <style>
@@ -9,42 +9,38 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-header,main,footer{padding:clamp(22px,4vw,48px) max(5vw,16px)}header>*,main>*,footer>*{max-width:1160px;margin-inline:auto}
+[hidden]{display:none!important}
+header,main,footer{padding:clamp(18px,3.4vw,42px) max(4vw,16px)}header>*,main>*,footer>*{max-width:1160px;margin-inline:auto}
 header{background:var(--band);color:var(--band-ink)}
-h1{font-size:clamp(36px,7vw,60px);font-weight:800;line-height:1;margin:0}h2{font-size:25px;line-height:1.15;margin:0;font-weight:800}p{margin:0}
-.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-.year{display:flex;flex-wrap:wrap;gap:10px 3px;margin-block:22px}.half{flex:1 1 330px;display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+h1{font-size:clamp(34px,6vw,56px);font-weight:800;line-height:1;margin:0}h2{font-size:21px;line-height:1.2;margin:0;font-weight:600;text-wrap:balance}p{margin:0}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.year{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:20px}.half{flex:1 1 330px}.half p{font-size:14px;margin-bottom:5px}.half div{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
 .half i{aspect-ratio:1;border-radius:28%;background:var(--day)}.half i.x{visibility:hidden}.half i.now{outline:2px solid var(--band-ink);outline-offset:1px}
 .half i[data-n="1"]{background:color-mix(in srgb,var(--teal) 40%,var(--day))}.half i[data-n="2"]{background:color-mix(in srgb,var(--teal) 70%,var(--day))}.half i[data-n="3"]{background:var(--teal)}
-button,input,select{font:inherit;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);padding:8px 14px}
-button{cursor:pointer;font-weight:600}input,select{width:100%}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button,input,select{font:inherit;min-height:46px;border-radius:13px;border:2px solid var(--line);background:var(--field);color:var(--ink);padding:8px 14px}
+button{cursor:pointer;font-weight:600;touch-action:manipulation}input,select{width:100%}input[type=date]{appearance:none;-webkit-appearance:none}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 button.on,button.go{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}button.slip{background:var(--bad);border-color:var(--bad);color:var(--bg)}button.text{border:0;background:none;color:inherit;text-decoration:underline;padding:8px;min-width:44px}
-.check{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.check button.big{min-height:58px;font-size:18px;flex:1 1 200px;border-color:transparent}.check label{flex:0 1 170px;font-size:14px}
-main{display:grid;gap:0}section{padding-block:30px;border-bottom:2px solid var(--line);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 48px;align-items:start;width:100%}section:last-of-type{border:0}
-.num{font-size:clamp(40px,6vw,58px);font-weight:800;line-height:1.05;margin-block:10px 2px;font-variant-numeric:tabular-nums}.num small{font-size:19px;font-weight:600;color:var(--soft)}.soft{color:var(--soft)}
-.bar{height:18px;border-radius:9px;background:var(--line);position:relative;margin-block:10px}.bar b{display:block;height:100%;border-radius:9px;background:var(--teal)}.bar i{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink)}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}label{display:block;font-size:14px;font-weight:600}
-ul{list-style:none;margin:14px 0 0;padding:0}li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:5px 0;border-top:1px solid var(--line)}li>span{flex:1}li b{font-variant-numeric:tabular-nums}li select{width:92px}
-.chips{display:flex;flex-wrap:wrap;gap:9px}.weeks{display:flex;align-items:end;gap:3px;height:96px}.weeks i{flex:1;background:var(--line);border-radius:3px 3px 0 0;min-height:4px}.weeks i.hit{background:var(--teal)}.weeks i.some{background:var(--day)}
-.ask{background:var(--field);border:2px solid var(--teal);border-radius:16px;padding:16px;margin-bottom:12px}#note{padding-block:14px}#toast{position:fixed;inset:auto 16px 16px;max-width:430px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 8px 6px 18px;display:flex;justify-content:space-between;align-items:center}#toast[hidden]{display:none}
-footer{border-top:2px solid var(--line)}summary{cursor:pointer;font-weight:600;min-height:44px;padding-block:10px}
-@media(max-width:700px){section{grid-template-columns:minmax(0,1fr)}}
+.top{margin-bottom:16px}.days{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.days button{border-color:transparent;padding-inline:16px}.days button.on{background:var(--band-ink);border-color:var(--band-ink);color:var(--band)}.days input{width:auto;flex:0 1 170px;border-color:transparent}
+#checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}#checks button{min-height:78px;line-height:1.2;font-size:17px;border-color:transparent;padding:10px 8px;text-wrap:balance}#checks small{display:block;font-size:14px;font-weight:400;margin-top:4px}#checks .on,#checks .slip{border-color:currentColor}
+#goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;align-items:stretch}
+section{border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px;background:var(--field)}section>div:first-child{flex:1}.head{display:flex;justify-content:space-between;align-items:start;gap:10px}.head button{flex:none;min-height:44px;padding:6px 14px;margin:-6px -6px 0 0;background:var(--bg)}section.open{grid-column:1/-1}section .more{border-top:2px solid var(--line);padding-top:16px}
+.num{font-size:clamp(36px,5vw,46px);font-weight:800;line-height:1.1;margin-block:6px 0;font-variant-numeric:tabular-nums}.num small{font-size:18px;font-weight:600;color:var(--soft)}.soft{color:var(--soft)}
+.bar{height:16px;border-radius:8px;background:var(--line);position:relative;margin-block:8px 10px}.bar b{display:block;height:100%;border-radius:8px;background:var(--teal)}.bar i{position:absolute;top:-4px;bottom:-4px;width:3px;border-radius:2px;background:var(--ink)}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px;align-items:end}label{display:block;font-size:15px;font-weight:600}
+ul{list-style:none;margin:14px 0 0;padding:0}li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}li>span{flex:1 1 120px;overflow-wrap:anywhere}li b{font-variant-numeric:tabular-nums}li select{width:96px}li:first-child{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px}.weeks{display:flex;align-items:end;gap:2px;height:96px}.weeks i{flex:1;background:var(--line);border-radius:3px 3px 0 0;min-height:4px}.weeks i.hit{background:var(--teal)}.weeks i.some{background:var(--day)}
+.ask{background:var(--field);border:2px solid var(--teal);border-radius:22px;padding:18px;margin-bottom:16px}#note{margin-bottom:14px}#toast{position:fixed;inset:auto 16px max(16px,env(safe-area-inset-bottom));max-width:430px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 8px 6px 18px;display:flex;justify-content:space-between;align-items:center;min-height:54px}
+summary{cursor:pointer;font-weight:600;min-height:44px;padding-block:10px}
+#lock{min-height:100svh;background:var(--band);color:var(--band-ink);display:grid;place-content:center;padding:24px;gap:18px;text-align:center}#lock form{grid-template-columns:minmax(0,1fr);width:min(320px,84vw);margin-inline:auto}#lock input{text-align:center;font-size:22px;min-height:58px;border-color:transparent}#lock button{min-height:58px;font-size:19px}#lock p{min-height:1.5em}#lock label{display:grid;gap:8px}
+@media(max-width:600px){section{padding:16px;border-radius:18px}.half div{gap:2px}#goals{gap:12px}.top p{font-size:15px}}
 </style></head><body>
-<header><div class="top"><h1>My 2027</h1><p id="count"></p></div>
-<div class="year" id="year" role="img" aria-label="Every day of 2027. Darker days have more check-ins done."></div>
-<div class="check"><label for="day">Checking in for<input type="date" id="day" min="2027-01-01" max="2027-12-31"></label><div class="check" id="checks" style="flex:1 1 300px"></div></div></header>
-<main><p id="note" role="status">Loading your goals…</p><div id="asks"></div><div id="goals"></div></main>
-<footer><p class="soft">Your goals are saved only in this browser on this device. Nobody else can see them, and clearing your browser data erases them. Made by <a href="https://joshuamoy.com" style="color:inherit">Joshua Moy</a>.</p><p id="seen" hidden></p><details id="adder" open><summary>Add a goal</summary><form id="newgoal"><label for="ng-title">Goal<input id="ng-title" required maxlength="80"></label><label for="ng-kind">How to count it<select id="ng-kind"><option value="week">Times a week</option><option value="clean">Every day</option><option value="money">Dollars</option><option value="num">Any other number</option><option value="classes">Class grades</option><option value="places">New continents</option><option value="skill">Practice a skill</option></select></label><label for="ng-target">Target<input id="ng-target" type="number" min="1" value="3" required></label><button class="go">Add goal</button></form></details></footer>
+<div id="lock"><h1>Goal tracker</h1><form id="unlock"><label for="code">Code<input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" required maxlength="60"></label><button class="go" id="enter">Open</button></form><p id="wrong" role="alert"></p></div>
+<div id="app" hidden><header><div class="top"><h1>My 2027</h1><p id="count"></p></div>
+<div class="days"><button id="d0">Today</button><button id="d1">Yesterday</button><input type="date" id="day" aria-label="Another day" min="2027-01-01" max="2027-12-31"></div><div id="checks"></div><div class="year" id="year" role="img" aria-label="Every day of 2027. Darker days have more check-ins done."></div></header>
+<main><p id="note" role="status" hidden></p><div id="asks"></div><div id="goals"></div></main>
+<footer><p class="soft" id="seen"></p><details><summary>Add a goal</summary><form id="newgoal"><label for="ng-title">Goal<input id="ng-title" required maxlength="80"></label><label for="ng-kind">How to count it<select id="ng-kind"><option value="week">Times a week</option><option value="clean">Every day</option><option value="money">Dollars</option><option value="num">Any other number</option><option value="classes">Class grades</option><option value="places">New continents</option><option value="skill">Practice a skill</option></select></label><label for="ng-target">Target<input id="ng-target" type="number" inputmode="numeric" min="1" value="3" required></label><button class="go">Add goal</button></form></details><button class="text" id="shut">Lock</button></footer></div>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button class="text" id="undo" style="color:inherit">Undo</button></div>
 <script>
-{ // The same small store the page expects, kept in this browser.
-const KEY='goaltracker-2027',s={goals:{},entries:{},asks:{},meta:{}},heard=[],load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));for(const k in s)s[k]=d?.[k]??{}}catch{}},tell=()=>setTimeout(()=>heard.forEach(f=>f())),
- merge=(a,b)=>{for(const k in b)if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k]))merge(a[k]??={},b[k]);else a[k]=b[k]},
- keep=()=>{localStorage.setItem(KEY,JSON.stringify(s));tell()},copy=x=>x&&JSON.parse(JSON.stringify(x)),
- doc=q=>{const[c,i]=q.split('/');return{id:i,set:async d=>{s[c][i]=copy(d);keep()},update:async d=>{merge(s[c][i],copy(d));keep()},delete:async()=>{delete s[c][i];keep()},onSnapshot(f){const g=()=>f({data:()=>copy(s[c][i]),metadata:{fromCache:false}});heard.push(g);setTimeout(g)}}},
- collection=c=>({doc:()=>doc(c+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),onSnapshot(f){const g=()=>f({docs:Object.entries(s[c]).map(([id,d])=>({id,data:()=>copy(d)})),metadata:{fromCache:false}});heard.push(g);setTimeout(g)}});
-load();addEventListener('storage',e=>{if(e.key===KEY){load();tell()}});window.claude={use:async()=>({doc,collection})};
-}
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),pad=n=>String(n).padStart(2,'0'),
  iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),at=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),
@@ -52,29 +48,30 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=
  dayNo=d=>Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2027,0,1))/864e5)+1,today=()=>{const t=iso(new Date());return t<'2027-01-01'?'2027-01-01':t>'2027-12-31'?'2027-12-31':t},
  monday=d=>plus(d,-((d.getDay()+6)%7)),PTS={'A':4,'A-':3.667,'B+':3.333,'B':3,'B-':2.667,'C+':2.333,'C':2,'C-':1.667,'D+':1.333,'D':1,'D-':.667,'F':0},
  LANDS=['North America','Europe','Asia','South America','Africa','Oceania','Antarctica'],DAILY={week:1,clean:1,skill:1};
-let db=null,goals=[],entries=[],asks=[],status={},ready=false,day=today(),lastDay=today(),undo=null,timer=0,wait=0;
+const opened=new Set(),WORD={money:'Add',num:'Add',week:'Weeks',clean:'Details',classes:'Classes',places:'Places',skill:'Steps'};
+let token='',docs={},busy=0,hid=0,db=null,goals=[],entries=[],asks=[],status={},ready=false,day=today(),lastDay=today(),undo=null,timer=0,wait=0;
 const draft={};
 const say=(m,u=null)=>{$('tmsg').textContent=m;undo=u;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)};
-const save=async(f,m,u)=>{try{await f();if(m)say(m,u)}catch(e){say('That did not save. Check your connection and try again.')}};
+const save=async(f,m,u)=>{try{await f();if(m)say(m,u)}catch(e){if(token)say('That did not save. Check your connection and try again.')}};
 const marks=g=>g.marks??{},put=(g,d)=>db.doc('goals/'+g.id).update(d);
 function yearGrid(){
  const daily=goals.filter(g=>DAILY[g.kind]),T=today();let out='';
- for(const[a,b]of[[0,182],[182,365]]){const s=plus(new Date(2027,0,1),a);let h='<i class="x"></i>'.repeat(a?(s.getDay()+6)%7:4);
-  for(let k=a;k<b;k++){const d=iso(plus(new Date(2027,0,1),k)),n=daily.filter(g=>marks(g)[d]>0).length,lv=!n?0:n===daily.length?3:n>1?2:1;h+=`<i data-n="${lv}" class="${d===T?'now':''}"></i>`}out+=`<div class="half">${h}</div>`}
- $('year').innerHTML=out;const n=dayNo(at(T));$('count').textContent=`Day ${n} of 365, ${365-n} to go`}
-function checks(){$('checks').innerHTML=goals.filter(g=>DAILY[g.kind]).map(g=>{const v=marks(g)[day]??0;return `<button class="big ${v>0?'on':v<0?'slip':''}" data-do="mark" data-g="${esc(g.id)}" aria-pressed="${v>0}">${v>0?'✓ ':v<0?'Slipped: ':''}${esc(g.check||g.title)}</button>`}).join('')}
+ for(const[a,b]of[[0,181],[181,365]]){const s=plus(new Date(2027,0,1),a);let h='<i class="x"></i>'.repeat((s.getDay()+6)%7);
+  for(let k=a;k<b;k++){const d=iso(plus(new Date(2027,0,1),k)),n=daily.filter(g=>marks(g)[d]>0).length,lv=!n?0:n===daily.length?3:n>1?2:1;h+=`<i data-n="${lv}" class="${d===T?'now':''}"></i>`}out+=`<div class="half"><p>${a?'July to December':'January to June'}</p><div>${h}</div></div>`}
+ $('year').innerHTML=out;const n=dayNo(at(T));$('count').textContent=`Day ${n} of 365`}
+function checks(){$('checks').innerHTML=goals.filter(g=>DAILY[g.kind]).map(g=>{const v=marks(g)[day]??0;return `<button class="${v>0?'on':v<0?'slip':''}" data-do="mark" data-g="${esc(g.id)}" aria-pressed="${v>0}">${esc(g.check||g.title)}<small>${v>0?'✓ Done':v<0?'Slipped':'Not yet'}</small></button>`}).join('')}
 const view={
  money(g){const all=entries.filter(e=>e.g===g.id).sort((a,b)=>b.date<a.date?-1:1),sum=all.filter(e=>!e.pending).reduce((s,e)=>s+e.amount,0),n=dayNo(at(today())),pace=g.target*n/365,left=Math.max(0,g.target-sum),mon=12-at(today()).getMonth();
-  return[`<p class="num">${cash(sum)} <small>of ${cash(g.target)}</small></p><div class="bar"><b style="width:${Math.min(100,sum/g.target*100)}%"></b><i style="left:${Math.min(99.5,n/3.65)}%"></i></div><p class="soft">${left?`The line is where an even pace would be today: ${cash(Math.round(pace))}. From here it takes about ${cash(Math.ceil(left/mon))} a month.`:'You did it.'}</p>`,
-  `<form data-form="money" data-g="${esc(g.id)}"><label for="amt-${g.id}">Amount<input id="amt-${g.id}" inputmode="decimal" placeholder="250.00" required></label><label for="src-${g.id}">From<select id="src-${g.id}"><option>Paycheck<option>My projects<option>Side work<option>Investments<option>Gift<option>Other</select></label><label for="memo-${g.id}">Note<input id="memo-${g.id}" maxlength="80"></label><label for="md-${g.id}">Date<input id="md-${g.id}" type="date" min="2027-01-01" max="2027-12-31"></label><button class="go">Add money</button></form><ul>${all.slice(0,g.open?999:6).map(e=>`<li><span>${esc(e.src)}${e.note?', '+esc(e.note):''}<br><small class="soft">${nice(e.date)}${e.pending?'. Found in your email: right?':''}</small></span><b>${cash(e.amount)}</b>${e.pending?`<button class="go" data-do="ok" data-e="${esc(e.id)}">Yes, count it</button>`:''}<button class="text" data-do="del" data-e="${esc(e.id)}" aria-label="Remove ${cash(e.amount)}">Remove</button></li>`).join('')}</ul>${all.length>6&&!g.open?`<button class="text" data-do="more" data-g="${esc(g.id)}">Show all ${all.length}</button>`:''}`]},
+  return[`<p class="num">${cash(sum)} <small>of ${cash(g.target)}</small></p><div class="bar"><b style="width:${Math.min(100,sum/g.target*100)}%"></b><i style="left:${Math.min(99.5,n/3.65)}%"></i></div><p class="soft">${left?`On pace today: ${cash(Math.round(pace))}. Needs about ${cash(Math.ceil(left/mon))} a month.`:'You did it.'}</p>`,
+  `<form data-form="money" data-g="${esc(g.id)}"><label for="amt-${g.id}">Amount<input id="amt-${g.id}" inputmode="decimal" placeholder="250.00" required></label><label for="src-${g.id}">From<select id="src-${g.id}"><option>Paycheck<option>My projects<option>Side work<option>Investments<option>Gift<option>Other</select></label><label for="memo-${g.id}">Note<input id="memo-${g.id}" maxlength="80"></label><label for="md-${g.id}">Date<input id="md-${g.id}" type="date" min="2027-01-01" max="2027-12-31"></label><button class="go">Add money</button></form><ul>${all.slice(0,opened.has(g.id+'+')?999:6).map(e=>`<li><span>${esc(e.src)}${e.note?', '+esc(e.note):''}<br><small class="soft">${nice(e.date)}${e.pending?'. Found in your email: right?':''}</small></span><b>${cash(e.amount)}</b>${e.pending?`<button class="go" data-do="ok" data-e="${esc(e.id)}">Yes, count it</button>`:''}<button class="text" data-do="del" data-e="${esc(e.id)}" aria-label="Remove ${cash(e.amount)}">Remove</button></li>`).join('')}</ul>${all.length>6&&!opened.has(g.id+'+')?`<button class="text" data-do="more" data-g="${esc(g.id)}">Show all ${all.length}</button>`:''}`]},
  num(g){const all=entries.filter(e=>e.g===g.id).sort((a,b)=>b.date<a.date?-1:1),R=Object.entries(g.readings??{}).sort((a,b)=>a[0]<b[0]?-1:1),last=R[R.length-1],f=n=>(+n).toLocaleString('en-US',{maximumFractionDigits:1}),sum=(last?+last[1]:0)+all.reduce((s,e)=>s+e.amount,0),n=dayNo(at(today())),pace=g.target*n/365,left=Math.max(0,g.target-sum),days=366-n,u=esc(g.unit||''),per=left/days,every=per>=1?`${f(per)} ${u} a day`:`one every ${Math.max(1,Math.floor(days/left))} days`;
-  return[`<p class="num">${f(sum)} <small>of ${f(g.target)} ${u}</small></p><div class="bar"><b style="width:${Math.min(100,sum/g.target*100)}%"></b><i style="left:${Math.min(99.5,n/3.65)}%"></i></div><p class="soft">${left?`The line is an even pace: ${f(pace)} by today. From here it takes ${every}.`:'You did it.'}${last?` Phone total from ${nice(last[0])}.`:''}</p>`,
-  `<form data-form="num" data-g="${esc(g.id)}"><label for="nn-${g.id}">${g.named?'Title':'Note'}<input id="nn-${g.id}" maxlength="80" ${g.named?'required':''}></label>${g.named?'':`<label for="na-${g.id}">Add ${u}<input id="na-${g.id}" inputmode="decimal" required></label>`}<button class="go">${g.named?'Add it':'Add'}</button></form>${g.hint?`<p class="soft" style="margin-top:10px">${esc(g.hint)}</p>`:''}<ul>${all.slice(0,g.open?999:6).map(e=>`<li><span>${esc(e.note||nice(e.date))}${e.note?`<br><small class="soft">${nice(e.date)}</small>`:''}</span>${g.named?'':`<b>${f(e.amount)}</b>`}<button class="text" data-do="del" data-e="${esc(e.id)}" aria-label="Remove ${esc(e.note||e.amount)}">Remove</button></li>`).join('')}</ul>${all.length>6&&!g.open?`<button class="text" data-do="more" data-g="${esc(g.id)}">Show all ${all.length}</button>`:''}`]},
+  return[`<p class="num">${f(sum)} <small>of ${f(g.target)} ${u}</small></p><div class="bar"><b style="width:${Math.min(100,sum/g.target*100)}%"></b><i style="left:${Math.min(99.5,n/3.65)}%"></i></div><p class="soft">${left?`On pace today: ${f(pace)}. Needs ${every}.`:'You did it.'}${last?` From your phone, ${nice(last[0])}.`:''}</p>`,
+  `<form data-form="num" data-g="${esc(g.id)}"><label for="nn-${g.id}">${g.named?'Title':'Note'}<input id="nn-${g.id}" maxlength="80" ${g.named?'required':''}></label>${g.named?'':`<label for="na-${g.id}">Add ${u}<input id="na-${g.id}" inputmode="decimal" required></label>`}<button class="go">${g.named?'Add it':'Add'}</button></form>${g.hint?`<p class="soft" style="margin-top:10px">${esc(g.hint)}</p>`:''}<ul>${all.slice(0,opened.has(g.id+'+')?999:6).map(e=>`<li><span>${esc(e.note||nice(e.date))}${e.note?`<br><small class="soft">${nice(e.date)}</small>`:''}</span>${g.named?'':`<b>${f(e.amount)}</b>`}<button class="text" data-do="del" data-e="${esc(e.id)}" aria-label="Remove ${esc(e.note||e.amount)}">Remove</button></li>`).join('')}</ul>${all.length>6&&!opened.has(g.id+'+')?`<button class="text" data-do="more" data-g="${esc(g.id)}">Show all ${all.length}</button>`:''}`]},
  week(g){const m=marks(g),w0=monday(at(today())),cnt=w=>{let c=0;for(let i=0;i<7;i++)if(m[iso(plus(w,i))]>0)c++;return c},now=cnt(w0),first=monday(new Date(2027,0,1)),all=Array.from({length:53},(_,i)=>cnt(plus(first,i*7))),hit=all.filter(c=>c>=g.target).length;
   return[`<p class="num">${now} <small>of ${g.target} this week</small></p><div class="bar"><b style="width:${Math.min(100,now/g.target*100)}%"></b></div><p class="soft">${now>=g.target?'This week is done.':`${g.target-now} more by Sunday.`} Weeks completed: ${hit}.</p>`,
-  `<div class="weeks" role="img" aria-label="Times done each week this year">${all.map(c=>`<i class="${c>=g.target?'hit':c?'some':''}" style="height:${Math.min(100,c/Math.max(g.target,7)*100)}%"></i>`).join('')}</div><p class="soft">Each bar is a week, January to December. Full colour means you reached ${g.target}.</p>`]},
+  `<div class="weeks" role="img" aria-label="Times done each week this year">${all.map(c=>`<i class="${c>=g.target?'hit':c?'some':''}" style="height:${Math.min(100,c/Math.max(g.target,7)*100)}%"></i>`).join('')}</div><p class="soft">Each bar is a week, January to December. Full color means you reached ${g.target}.</p>`]},
  clean(g){const m=marks(g),T=at(today());let run=0,d=m[iso(T)]?T:plus(T,-1);while(m[iso(d)]>0){run++;d=plus(d,-1)}const yes=Object.values(m).filter(v=>v>0).length,no=Object.values(m).filter(v=>v<0).length,v=m[day]??0;
-  return[`<p class="num">${run} <small>${run===1?'day':'days'} in a row</small></p><p class="soft">${yes} checked off this year${no?`, ${no} slipped`:''}.</p>`,
+  return[`<p class="num">${run} <small>${run===1?'day':'days'} in a row</small></p><p class="soft">${yes} ${yes===1?'day':'days'} checked off this year${no?`, ${no} slipped`:''}.</p>`,
   `<p>${day===today()?'Today':nice(day)}</p><div class="chips" style="margin-top:8px"><button class="${v>0?'on':''}" data-do="set" data-v="1" data-g="${esc(g.id)}">Kept it</button><button class="${v<0?'slip':''}" data-do="set" data-v="-1" data-g="${esc(g.id)}">Slipped</button></div><p class="soft" style="margin-top:10px">A slip restarts the streak, not the year. Missed a day? Change the date at the top.</p>`]},
  classes(g){const c=g.classes??[],done=c.filter(x=>x.grade in PTS),cr=done.reduce((s,x)=>s+(+x.credits||0),0),gpa=cr?done.reduce((s,x)=>s+PTS[x.grade]*x.credits,0)/cr:null,off=done.filter(x=>PTS[x.grade]<4).length;
   return[`<p class="num">${gpa===null?'–':gpa.toFixed(2)} <small>of 4.00</small></p><p class="soft">${!c.length?'Add your classes to start.':gpa===null?'No grades yet.':off?`${off} ${off===1?'class is':'classes are'} below an A.`:'An A in every class so far.'}</p>`,
@@ -89,9 +86,10 @@ const view={
 function render(){
  const a=document.activeElement;if(a&&a.matches('#goals input,#goals select,#asks input')){wait=1;return}wait=0;
  const T=today();if(T!==lastDay){if(day===lastDay)day=T;lastDay=T}$('day').value=day;$('day').max=T;yearGrid();checks();
- $('goals').innerHTML=goals.map(g=>{const[l,r]=(view[g.kind]??(()=>['','']))(g);return `<section id="g-${esc(g.id)}"><div><h2>${esc(g.title)}</h2>${l}</div><div>${r}${g.custom?`<button class="text" data-do="drop" data-g="${esc(g.id)}">Remove this goal</button>`:''}</div></section>`}).join('');
+ const Y=iso(plus(at(T),-1));$('d0').className=day===T?'on':'';$('d1').className=day===Y?'on':'';$('d1').hidden=Y<'2027-01-01';
+ $('goals').innerHTML=goals.map(g=>{const[l,x]=(view[g.kind]??(()=>['','']))(g),o=opened.has(g.id),id=esc(g.id);return `<section id="g-${id}" class="${o?'open':''}"><div><div class="head"><h2>${esc(g.title)}</h2><button data-do="toggle" data-g="${id}" aria-expanded="${o}" aria-label="${o?'Close':WORD[g.kind]??'Open'}: ${esc(g.title)}">${o?'Close':WORD[g.kind]??'Open'}</button></div>${l}</div>${o?`<div class="more">${x}${g.custom?`<button class="text" data-do="drop" data-g="${id}">Remove this goal</button>`:''}</div>`:''}</section>`}).join('');
  $('asks').innerHTML=asks.filter(q=>!q.a).map(q=>`<form class="ask" data-form="ask" data-q="${esc(q.id)}"><label for="a-${esc(q.id)}" style="grid-column:1/-1;font-size:17px">${esc(q.q)}<input id="a-${esc(q.id)}" required maxlength="300"></label><button class="go">Answer</button></form>`).join('');
- $('seen').textContent=status.at?`Last email check: ${status.at}. ${status.text??''}`:'Email checks have not started yet.';
+ $('seen').textContent=status.at?`Last update: ${status.at}. ${status.text??''}`:'';
  for(const i in draft){const e=$(i);if(e)e.value=draft[i]}
  for(const e of document.querySelectorAll('[id^=md-]'))if(!draft[e.id])e.value=T;
  if(ready)$('note').hidden=goals.length>0;if(ready&&!goals.length)$('note').textContent='No goals yet. Add your first one below.'}
@@ -100,15 +98,16 @@ const acts={
  mark:b=>{const g=G(b);mark(g,(marks(g)[day]??0)>0?0:1)},set:b=>{const g=G(b),v=+b.dataset.v;mark(g,marks(g)[day]===v?0:v)},
  ok:b=>save(()=>db.doc('entries/'+b.dataset.e).update({pending:false}),'Counted.',()=>db.doc('entries/'+b.dataset.e).update({pending:true})),
  del:b=>{const{id,...e}=entries.find(x=>x.id===b.dataset.e);save(()=>db.doc('entries/'+id).delete(),'Removed.',()=>db.doc('entries/'+id).set(e))},
- more:b=>{G(b).open=true;render()},
+ more:b=>{opened.add(b.dataset.g+'+');render()},toggle:b=>{const i=b.dataset.g;opened.has(i)?opened.delete(i):opened.add(i);render();document.querySelector('#g-'+CSS.escape(i)+' [data-do=toggle]')?.focus({preventScroll:true})},
  land:b=>{const g=G(b),l=b.dataset.l,v=g.places?.[l]??0;save(()=>put(g,{places:{[l]:(v+1)%3}}),'Saved.',()=>put(g,{places:{[l]:v}}))},
  step:b=>{const g=G(b),old=g.steps;save(()=>put(g,{steps:old.map((s,i)=>i===+b.dataset.i?{...s,done:!s.done}:s)}),'Saved.',()=>put(g,{steps:old}))},
  noclass:b=>{const g=G(b),old=g.classes;save(()=>put(g,{classes:old.filter(c=>c.id!==b.dataset.c)}),'Class removed.',()=>put(g,{classes:old}))},
- drop:b=>{const{id,open,...g}=G(b);save(()=>db.doc('goals/'+id).delete(),'Goal removed.',()=>db.doc('goals/'+id).set(g))}};
+ drop:b=>{const{id,...g}=G(b);save(()=>db.doc('goals/'+id).delete(),'Goal removed.',()=>db.doc('goals/'+id).set(g))}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&db&&ready)acts[b.dataset.do](b)});
 $('undo').onclick=()=>{const u=undo;$('toast').hidden=true;if(u)save(u,'Undone.')};
+$('d0').onclick=()=>{day=today();render()};$('d1').onclick=()=>{day=iso(plus(at(today()),-1));render()};
 $('day').onchange=e=>{const v=e.target.value;day=v&&v<=today()&&v>='2027-01-01'?v:today();render()};
-document.addEventListener('input',e=>{if(e.target.closest('#goals form,#asks form'))draft[e.target.id]=e.target.value;window.claude?.hot?.snapshot?.(()=>({draft}))});
+document.addEventListener('input',e=>{if(e.target.closest('#goals form,#asks form'))draft[e.target.id]=e.target.value;});
 document.addEventListener('change',e=>{const s=e.target,c=s.dataset.grade;if(!c||!ready)return;const g=G(s),old=g.classes;s.blur();save(()=>put(g,{classes:old.map(x=>x.id===c?{...x,grade:s.value}:x)}),'Grade saved.',()=>put(g,{classes:old}))});
 document.addEventListener('focusout',()=>setTimeout(()=>{if(wait)render()},250));
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.form,i=f.dataset.g,val=p=>$(p+'-'+i).value.trim();if(!db||!ready)return say('Still connecting. Try again in a moment.');
@@ -119,14 +118,17 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.d
  if(k==='song'){const old=g.song??'',s=val('sg');clear();save(()=>put(g,{song:s}),'Saved.',()=>put(g,{song:old}))}
  if(k==='ask'){const q=f.dataset.q,a=$('a-'+q).value.trim();if(!a)return;clear();save(()=>db.doc('asks/'+q).update({a,answered:today()}),'Thanks, saved.',()=>db.doc('asks/'+q).update({a:''}))}
  if(f.id==='newgoal'){const t=$('ng-title').value.trim(),n=+$('ng-target').value,kind=$('ng-kind').value;if(!t)return;const r=db.collection('goals').doc(),more={classes:{classes:[]},places:{places:{}},skill:{song:'',steps:['Learn the basics','Do it slowly','Do it at full speed','Do it well 3 times in a row','Do it well on 5 different days'].map(t=>({t,done:false}))}}[kind];f.reset();save(()=>r.set({title:t,kind,target:n,order:Date.now(),custom:true,marks:{},...more}),'Goal added.',()=>r.delete())}});
-const start=async d=>{Object.assign(draft,d?.draft);yearGrid();$('day').value=day;
- const slow=setTimeout(()=>{if(!ready)$('note').textContent='Your goals have not loaded yet. Check your connection, and that you are signed in.'},10000);
- db=await window.claude?.use?.('db')??null;if(!db){clearTimeout(slow);$('note').textContent='Sign in to claude.ai to see your goals here.';return}
- const bad=()=>{clearTimeout(slow);ready=false;$('note').hidden=false;$('note').textContent='Lost the connection to your goals. Reopen the page to keep going.'},list=s=>s.docs.map(x=>({...x.data(),id:x.id}));
- db.collection('goals').onSnapshot(s=>{const o=new Set(goals.filter(g=>g.open).map(g=>g.id));goals=list(s).map(g=>o.has(g.id)?{...g,open:true}:g).sort((a,b)=>a.order-b.order);if(!s.metadata.fromCache){ready=true;clearTimeout(slow)}render()},bad);
- db.collection('entries').onSnapshot(s=>{entries=list(s);render()},bad);db.collection('asks').onSnapshot(s=>{asks=list(s);render()},bad);
- db.doc('meta/status').onSnapshot(s=>{status=s.data()??{};render()},bad)};
-setInterval(()=>{if(today()!==lastDay)render()},60000);
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+// Everything is kept behind the code. The key for this visit lives only in this page, so the code is asked every time it is opened.
+const API='/goaltracker/api/',copy=x=>x===undefined?x:JSON.parse(JSON.stringify(x)),merge=(a,b)=>{for(const k in b)if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k]))merge(a[k]&&typeof a[k]==='object'?a[k]:a[k]={},b[k]);else a[k]=b[k]},
+ call=async(name,body)=>{const x=await fetch(API+name,{method:body?'POST':'GET',cache:'no-store',headers:{...(body&&{'Content-Type':'application/json'}),...(token&&{Authorization:'Bearer '+token})},body:body&&JSON.stringify(body)}),j=await x.json().catch(()=>({}));if(x.status===401&&token)lock('Enter the code again.');if(!x.ok)throw Object.assign(new Error(j.error||'No answer. Try again.'),{status:x.status});return j},
+ show=()=>{const of=c=>Object.entries(docs).filter(([p])=>p.startsWith(c+'/')).map(([p,d])=>({...d,id:p.slice(c.length+1)}));goals=of('goals').sort((a,b)=>a.order-b.order);entries=of('entries');asks=of('asks');status=docs['meta/status']??{};render()},
+ write=async(op,path,data)=>{const old=copy(docs);if(op==='delete')delete docs[path];else if(op==='set')docs[path]=copy(data);else merge(docs[path]??={},copy(data));show();busy++;try{await call('write',{ops:[{op,path,data}]})}catch(e){if(token){docs=old;show()}throw e}finally{busy--}},
+ fresh=async()=>{if(!token||busy||document.hidden)return;try{const j=await call('docs');if(!busy&&token){docs=j.docs;show()}}catch{}};
+db={doc:p=>({id:p.split('/')[1],set:d=>write('set',p,d),update:d=>write('merge',p,d),delete:()=>write('delete',p)}),collection:c=>({doc:()=>db.doc(c+'/'+Date.now().toString(36)+Math.random().toString(36).slice(2,7))})};
+function lock(why=''){token='';docs={};goals=entries=asks=[];status={};ready=false;undo=null;opened.clear();for(const k in draft)delete draft[k];for(const i of['goals','asks','checks','year'])$(i).replaceChildren();$('toast').hidden=true;$('app').hidden=true;$('lock').hidden=false;$('wrong').textContent=why;$('code').value=''}
+$('unlock').onsubmit=async e=>{e.preventDefault();e.stopPropagation();const b=$('enter'),code=$('code').value;if(b.disabled||!code.trim())return;b.disabled=true;$('wrong').textContent='';try{const j=await call('open',{code});token=j.token;docs=j.docs;ready=true;day=today();$('code').value='';$('code').blur();$('lock').hidden=true;$('app').hidden=false;scrollTo(0,0);show()}catch(x){$('wrong').textContent=x.status?x.message:'No connection. Try again.';$('code').select()}b.disabled=false};
+$('shut').onclick=()=>lock();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(token&&Date.now()-hid>6e5)lock();else fresh()});addEventListener('pageshow',e=>{if(e.persisted)lock()});setInterval(fresh,45000);
+setInterval(()=>{if(token&&today()!==lastDay)render()},60000);
 }
 </script></body></html>

@@ -21,8 +21,15 @@ routes = [
   { pattern = "joshuamoy.com/mbta*", zone_name = "joshuamoy.com" },
   { pattern = "joshuamoy.com/climatejobs*", zone_name = "joshuamoy.com" },
   { pattern = "joshuamoy.com/costcalculator*", zone_name = "joshuamoy.com" },
+  { pattern = "joshuamoy.com/goaltracker/api/*", zone_name = "joshuamoy.com" },
   { pattern = "mantle.joshuamoy.com", custom_domain = true },
   { pattern = "lyricless.joshuamoy.com", custom_domain = true },
   { pattern = "budgetball.joshuamoy.com", custom_domain = true },
   { pattern = "clouttycoon.joshuamoy.com", custom_domain = true },
 ]
+
+# What the goal tracker keeps. Its two secrets are GOALS_KEY and GOALS_CODE. Tables: goals.sql
+[[d1_databases]]
+binding = "GOALS"
+database_name = "joshuamoy-goals"
+database_id = "bfd6b602-3ae5-4a07-b961-96a2d533b86f"
