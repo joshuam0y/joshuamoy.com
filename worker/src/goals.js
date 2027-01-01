@@ -50,6 +50,16 @@ export async function goals(req, env, name) {
     const done = await db.prepare("UPDATE docs SET body = json_patch(body, ?) WHERE path = 'goals/g7'").bind(JSON.stringify({ readings: { [day]: miles } })).run();
     return done.meta.changes ? reply({ ok: true, miles }) : reply({ error: "There is no goal for miles." }, 404);
   }
+  if (name === "person") { // from a button on the phone: one more new person today
+    const no = await wrongCode(req, env, body.code); if (no) return no;
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now), at = `$.marks."${day}"`;
+    const row = await db.prepare("UPDATE docs SET body = json_set(body, ?1, COALESCE(json_extract(body, ?1), 0) + 1) WHERE path = 'goals/g12' RETURNING body").bind(at).first();
+    if (!row) return reply({ error: "There is no goal for new people." }, 404);
+    const { marks, target } = JSON.parse(row.body), d = new Date(`${day}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); // back to Monday
+    let week = 0; for (let i = 0; i < 7; i++) { week += Math.max(0, marks[d.toISOString().slice(0, 10)] || 0); d.setUTCDate(d.getUTCDate() + 1); }
+    return reply({ ok: true, message: `${marks[day]} today, ${week} of ${target} this week` });
+  }
 
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
   if (!/^[0-9a-f]{64}$/.test(token) || !(await db.prepare("SELECT 1 FROM visits WHERE token = ? AND until > ?").bind(await keyed(env, `visit ${token}`), now).first())) return reply({ error: "Enter the code again." }, 401);
