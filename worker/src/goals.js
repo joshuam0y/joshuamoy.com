@@ -56,11 +56,12 @@ export async function goals(req, env, name) {
   }
   if (name === "miles") { // from the phone, once a day: the total since January 1
     const no = await wrongCode(req, env, body.code); if (no) return no;
-    const miles = Math.round(parseFloat(String(body.miles).replace(/,/g, "")) * 10) / 10;
+    const miles = Math.round(parseFloat(String(body.miles).replace(/,/g, "")) * 100) / 100;
     if (!(miles >= 0 && miles < 20000)) return reply({ error: "That is not a number of miles." }, 400);
     const day = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(now);
     const done = await db.prepare("UPDATE docs SET body = json_patch(body, ?) WHERE path = 'goals/g7'").bind(JSON.stringify({ readings: { [day]: miles } })).run();
-    return done.meta.changes ? reply({ ok: true, miles }) : reply({ error: "There is no goal for miles." }, 404);
+    return done.meta.changes ? reply({ ok: true, miles: miles.toFixed(2) }) : // as text: the iPhone writes the number 0.2 as 0.20000000000000001
+      reply({ error: "There is no goal for miles." }, 404);
   }
   if (name === "opened" || name === "closed") { // from the phone, when a social app opens or closes
     const no = await wrongCode(req, env, body.code); if (no) return no;
